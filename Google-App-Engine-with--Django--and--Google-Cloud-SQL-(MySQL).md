@@ -21,26 +21,112 @@
 - `python -c "import django"` 명령을 실행했을 때 에러가 없으면 성공
 
 ### 0.1.3. django tutorial project 생성
-- [django tutorial](https://docs.djangoproject.com/en/1.10/intro/tutorial01/)을 참고해서 Part 2까지 만들어보자. 만약 시간이 없다면 예제 코드를 사용한다.
-'''
+- [django tutorial](https://docs.djangoproject.com/en/1.10/intro/tutorial01/)을 참고해서 Part 2까지 만들어보자. 만약 시간이 없다면 예제 프로젝트를 사용한다.
+
+```
 $ cd ~  
 $ mkdir Projects  
 $ cd Projects  
 $ git clone https://github.com/macromancer/DjangoTutorial.git DjangoTutorial
 $ cd DjangoTutorial
-$ git checkout Part2   # Part2까지 작성된 Release checkout
-'''
-- django 버전을 확인한다.
+$ git checkout Part2   # Part2까지 작성된 Release checkout  
+```
+
+- superuser의 암호를 변경하고, 실행해보자.
+```
+$ cd mysite
+$ python manage.py migrate   # 예제 프로젝트에 적용안된 migrate 사항이 있어서;;;
+$ python manage.py changepassword admin   # admin 암호 변경
+$ python manage.py runserver
+```
+
+- Chrome을 띄우고 [http://localhost:8000/polls](http://localhost:8000/polls) 로 접속하자. "Hello, world. You're at the polls index." 라는 문구가 뜨면 성공이다.
+- 그리고 [http://localhost:8000/admin](http://localhost:8000/admin) 에도 접속해서 위에서 암호를 변경했던 admin 계정으로 로그인해보자.
  
 
 # 1. Google App Engine Project 생성
-## 1.0. Google App Engine Free Trial 신청
+## 1.1. Google App Engine Free Trial 신청
 Google 계정에 로그인하고, [Google Cloud Platform Console](https://console.cloud.google.com)에 접속해보자. 이전에 Free Trial을 신청한 적이 없다면, 60일동안 $300의 Credit을 제공하는 [Free Trial 신청](https://cloud.google.com/free-trial/) 안내가 상단에 떠 있을 것이다. 만약 이전에 신청한 Free Tier가 만료되었다면, 새 Google 계정을 만들어 접속하면 신청 가능하다. 단, 해외 결제가 가능한 신용카드가 있어야 신청가능하다.
 
-## 2.0. Project 생성
-[Google Cloud Platform Console](https://console.cloud.google.com)에서
+## 1.2. Google App Engine에 Deploy 하기
+[Running Django on App Engine standard environment](https://cloud.google.com/python/django/appengine)과 [Python Django Skeleton for Google App Engine](https://github.com/GoogleCloudPlatform/appengine-django-skeleton)을 참고하자.
+
+### 1.2.1. Google Cloud Platform에 프로젝트 생성하기
+[Google Cloud Platform Console](https://console.cloud.google.com)에서 "프로젝트 만들기"를 클릭한다. 프로젝트 이름을 정할 수 있는데, 이 프로젝트 이름에 따라 <프로젝트 ID>가 자동으로 생성된다. <프로젝트 ID>를 적어두자. 설정, 배포, 접속 등등에 이 <프로젝트 ID> 가 필요하다.
+
+### 1.2.2. Google Cloud SDK 설치
+[Google Cloud SDK Documentation](https://cloud.google.com/sdk/docs/?authuser=1)를 참고하자.
+- `python -V` 명령으로 2.x 버전인지 확인한다.
+- 자신의 OS에 맞는 파일을 적당한 위치에 다운받아 `tar -xvzf <파일명>.tar.gz` 명령으로 압축을 풀어준다.
+- 아래와 같이 스크립트를 실행하면, gcloud 관련 명령 자동완성 기능 등이 추가된다.
+```
+$ ./google-cloud-sdk/install.sh령
+```
+- `gcloud init` 명령으로 SDK를 초기화하자.
+```
+$ ./google-cloud-sdk/bin/gcloud init
+```
+
+### 1.2.3. Google App Engine SDK for Python 설치
+Python과 PHP의 경우 App Engine SDK가 앞서 설치한 Google Cloud SDK에 포함되어서 따로 설치할 필요가 없어졌다.
+
+### 1.2.4. Django 프로젝트에 파일 추가하기
+#### A. app.yaml
+cloud로 배포할 때 필요한 정보들이 적히는 핵심 설정파일
+```
+$ cd ~/Projects/DjangoTutorial/mysite
+$ vim app.yaml
+
+runtime: python27
+api_version: 1
+threadsafe: yes
+
+handlers:일
+- url: /static
+  static_dir: static/
+- url: .*
+  script: oritygame.wsgi.application
+```
+
+#### B. appengine_config.py
+appengine이 lib 폴더를 참조하도록 설정하는 파일
+```
+$ vim appengine_config.py
+
+# [START vendor]
+from google.appengine.ext import vendor
+vendor.add('lib')
+# [END vendor]
+
+```
+
+#### C. requirements-vender.txt
+cloud에서 실행될 때 필요한 패키지 목록
+```
+$ vim requirements-vender.txt
+
+Django==1.10
+```
+
+### 1.2.5. Django를 lib 폴더에 설치
+```
+$ pip install -r requirements-vendor.txt -t lib
+```
 
 
+### 1.2.6. `gcloud init`
+- `gcloud init`
+- [2] Create a new configuration
+- configuration name 설정
+- google cloud 계정 선택
+- cloud project 선택
+
+### 1.2.7. `gcloud app deploy`
+
+### 1.2.6. static file들 모으기
+```
+$ 
+``` 
 
 # 2. Google Cloud SQL 인스턴스 생성 및 연결
 ## 2.1. MySQL client 설치  
