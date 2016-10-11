@@ -21,7 +21,15 @@
 - `python -c "import django"` 명령을 실행했을 때 에러가 없으면 성공
 
 ### 0.1.3. django tutorial project 생성
-- [django tutorial](https://docs.djangoproject.com/en/1.10/intro/tutorial01/)을 참고하자.
+- [django tutorial](https://docs.djangoproject.com/en/1.10/intro/tutorial01/)을 참고해서 Part 2까지 만들어보자. 만약 시간이 없다면 예제 코드를 사용한다.
+'''
+$ cd ~  
+$ mkdir Projects  
+$ cd Projects  
+$ git clone https://github.com/macromancer/DjangoTutorial.git DjangoTutorial
+$ cd DjangoTutorial
+$ git checkout Part2   # Part2까지 작성된 Release checkout
+'''
 - django 버전을 확인한다.
  
 
