@@ -23,37 +23,29 @@
 ### 0.1.3. django tutorial project 생성
 - [django tutorial](https://docs.djangoproject.com/en/1.10/intro/tutorial01/)을 참고해서 Part 2까지 만들어보자. 만약 시간이 없다면 예제 프로젝트를 사용한다.
 
-```
-$ cd ~  
-$ mkdir Projects  
-$ cd Projects  
-$ git clone https://github.com/macromancer/DjangoTutorial.git DjangoTutorial
-$ cd DjangoTutorial
-$ git checkout Part2   # Part2까지 작성된 Release checkout  
-```
+  ```
+  $ cd ~  
+  $ mkdir Projects  
+  $ cd Projects  
+  $ git clone https://github.com/macromancer/DjangoTutorial.git DjangoTutorial
+  $ cd DjangoTutorial
+  $ git checkout Part2   # Part2까지 작성된 Release checkout  
+  ```
 
 - Django에서 기본으로 제공하는 sqlite가 예제 프로젝트에 포함되어 있지만, Google App Engine 에서는 sqlite를 지원하지 않는다. `mysite/setting.py` 에서 `DATABASES` 항목을 주석 처리하자.
-```
-$ vim mysite/setting.py
-#DATABASES = {
-#    'default': {
-#        'ENGINE': 'django.db.backends.sqlite3',
-#        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-#    }
-#}
-```
+  ```
+  $ vim mysite/setting.py
+  #DATABASES = {
+  #    'default': {
+  #        'ENGINE': 'django.db.backends.sqlite3',
+  #        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+  #    }
+  #}
+  ```
 
 - Chrome을 띄우고 [http://localhost:8000/polls](http://localhost:8000/polls) 로 접속하자. "Hello, world. You're at the polls index." 라는 문구가 뜨면 성공이다.
 
-- superuser의 암호를 변경하고, 실행해보자.
-```
-$ cd mysite
-$ python manage.py migrate   # 예제 프로젝트에 적용안된 migrate 사항이 있어서;;;
-$ python manage.py changepassword admin   # admin 암호 변경
-$ python manage.py runserver
-```
 
-- 그리고 [http://localhost:8000/admin](http://localhost:8000/admin) 에도 접속해서 위에서 암호를 변경했던 admin 계정으로 로그인해보자.
  
 
 # 1. Google App Engine Project 생성
@@ -168,3 +160,16 @@ cloud console의 [SQL](https://console.cloud.google.com/sql) 페이지에서 인
 ### 2.3.1 Google Cloud SQL 1세대
 ### 2.3.2 Google Cloud SQL 2세대
 ## 2.4. django 설정 및 배포
+
+
+
+
+- superuser의 암호를 변경하고, 실행해보자.
+```
+$ cd mysite
+$ python manage.py migrate   # 예제 프로젝트에 적용안된 migrate 사항이 있어서;;;
+$ python manage.py changepassword admin   # admin 암호 변경
+$ python manage.py runserver
+```
+
+- 그리고 [http://localhost:8000/admin](http://localhost:8000/admin) 에도 접속해서 위에서 암호를 변경했던 admin 계정으로 로그인해보자.
