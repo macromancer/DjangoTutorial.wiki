@@ -76,7 +76,7 @@ Google 계정에 로그인하고, [Google Cloud Platform Console](https://consol
 - 자신의 OS에 맞는 파일을 적당한 위치에 다운받아 `tar -xvzf <파일명>.tar.gz` 명령으로 압축을 풀어준다.
 - 아래와 같이 스크립트를 실행하면, gcloud 관련 명령 자동완성 기능 등이 추가된다.
 ```
-$ ./google-cloud-sdk/install.sh령
+$ ./google-cloud-sdk/install.sh
 ```
 - `gcloud init` 명령으로 SDK를 초기화하자.
 ```
