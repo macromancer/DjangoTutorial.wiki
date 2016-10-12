@@ -35,7 +35,8 @@
 - Django에서 기본으로 제공하는 sqlite가 예제 프로젝트에 포함되어 있지만, Google App Engine 에서는 sqlite를 지원하지 않는다. `mysite/setting.py` 에서 `DATABASES` 항목을 주석 처리하자.
   ```
   $ vim mysite/setting.py
-
+  ```
+  ```python
   #DATABASES = {
   #    'default': {
   #        'ENGINE': 'django.db.backends.sqlite3',
@@ -101,7 +102,8 @@ handlers:
 appengine이 lib 폴더를 참조하도록 설정하는 파일
 ```
 $ vim appengine_config.py
-
+```
+```python
 # [START vendor]
 from google.appengine.ext import vendor
 vendor.add('lib')
@@ -123,9 +125,10 @@ $ pip install -r requirements-vendor.txt -t lib
 ```
 
 ### 1.2.6. `mysite/setting.py`에 `STATIC_HOME` 설정을 추가하자
-```python
+```
 $ vim mysite/setting.py
-
+```
+```python
 ...
 STATIC_URL = '/static/'
 STATIC_ROOT='static'
