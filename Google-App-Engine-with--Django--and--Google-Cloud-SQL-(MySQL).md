@@ -85,7 +85,7 @@ handlers:일
 - url: /static
   static_dir: static/
 - url: .*
-  script: oritygame.wsgi.application
+  script: mysite.wsgi.application
 ```
 
 #### B. appengine_config.py
