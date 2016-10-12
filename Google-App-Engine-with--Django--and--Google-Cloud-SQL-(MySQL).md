@@ -31,6 +31,12 @@
   $ cd DjangoTutorial
   $ git checkout Part2   # Part2까지 작성된 Release checkout  
   ```
+- `mysite` 폴더로 이동하자. 여기 `~/Projects/DjangoTutorial/mysite`가 이후 실습에서의 기준 위치다.
+  ```
+  $ cd mysite
+  $ pwd
+  /home/<user>/Projects/DjangoTutorial/mysite
+  ```
 
 - Django에서 기본으로 제공하는 sqlite가 예제 프로젝트에 포함되어 있지만, Google App Engine 에서는 sqlite를 지원하지 않는다. `mysite/setting.py` 에서 `DATABASES` 항목을 주석 처리하자.
   ```
