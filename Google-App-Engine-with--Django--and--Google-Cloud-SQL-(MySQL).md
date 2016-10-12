@@ -163,6 +163,7 @@ $ python manage.py collectstatic
 1세대는 mysql 5.5, 5.6 버전을 지원하고, 2세대는 5.6, 5.7 버전을 지원하므로, 5.6 버전 클라이언트를 설치하자.  
 ### 2.1.1 Ubuntu
 - `apt-get` 명령으로 설치하면 된다.
+
   ```
   $ mysql -V                                      # 현재 깔려있는 버전 확인
   $ sudo apt-get update
@@ -175,9 +176,12 @@ $ python manage.py collectstatic
 
 ## 2.2. MySQL Python 설치
 - Anaconda로 [MySQL Python](https://anaconda.org/alefnula/mysql-python) 패키지를 설치한다.  
-  ```$ conda install -c alefnula mysql-python ```
+  ```
+  $ conda install -c alefnula mysql-python 
+  ```
+
   - MySQL sever나 client 가 설치되어있지 않으면 에러가 발생한다.
-- `python -c "import MySQLdb"` 명령을 실행했을 때 에러가 없으면 성공
+  - `python -c "import MySQLdb"` 명령을 실행했을 때 에러가 없으면 성공
   - 만약에 라이브러리 관련 에러(`Library not loaded: libmysqlclient.18.dylib`)가 발생하면 여기 [답변](http://stackoverflow.com/questions/6383310/python-mysqldb-library-not-loaded-libmysqlclient-18-dylib)을 보고 심볼릭 링크를 만들어 준다.
 
 ## 2.3. Google Cloud SQL 인스턴스 생성 및 설정
