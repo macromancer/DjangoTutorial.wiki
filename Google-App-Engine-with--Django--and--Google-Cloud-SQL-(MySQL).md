@@ -124,7 +124,7 @@ Django==1.10
 $ pip install -r requirements-vendor.txt -t lib
 ```
 
-### 1.2.6. `mysite/setting.py`에 `STATIC_HOME` 설정을 추가하자
+### 1.2.6. `mysite/setting.py`에 `STATIC_HOME` 설정 추가
 ```
 $ vim mysite/setting.py
 ```
@@ -137,18 +137,19 @@ STATIC_ROOT='static'
 
 ### 1.2.6. static file들을 static 폴더로 모으기
 ```
-$ 
+$ python manage.py collectstatic
 ``` 
 
 ### 1.2.6. `gcloud init`
-- `gcloud init`
+- `$ gcloud init`
 - [2] Create a new configuration
 - configuration name 설정
 - google cloud 계정 선택
 - cloud project 선택
 
 ### 1.2.7. `gcloud app deploy`
-
+- `$ gcloud app deploy`
+- Chrome 에서 `https://<project ID>.appspot.com/polls`로 접속해보자. "Hello, world. You're at the polls index." 문구가 출력되면 성공! 그리고 `https://<project ID>.appspot.com/admin`으로 접속했을 때 로컬에서 실행했을 때처럼 깔끔하게 로그인 창이 뜨면 성공!!
 
 
 # 2. Google Cloud SQL 인스턴스 생성 및 연결
