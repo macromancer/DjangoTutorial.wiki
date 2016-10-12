@@ -155,7 +155,7 @@ $ python manage.py collectstatic
 
 ### 1.2.7. `gcloud app deploy` 명령으로 Google Cloud 에 올려보자.
 - `$ gcloud app deploy`
-- Chrome 에서 `https://<project ID>.appspot.com/polls`로 접속해보자. "Hello, world. You're at the polls index." 문구가 출력되면 성공! 그리고 `https://<project ID>.appspot.com/admin`으로 접속했을 때 로컬에서 실행했을 때처럼 깔끔하게 로그인 창이 뜨면 성공!!
+- Chrome 에서 `https://<프로젝트ID>.appspot.com/polls` 로 접속해보자. "Hello, world. You're at the polls index." 문구가 출력되면 성공! 그리고 `https://<프로젝트ID>.appspot.com/admin` 으로 접속했을 때 로컬에서 실행했을 때처럼 깔끔하게 로그인 창이 뜨면 성공!!
 
 
 # 2. Google Cloud SQL 인스턴스 생성 및 연결
