@@ -44,13 +44,12 @@
   #}
   ```
 
-- 예제를 실행하자.
+- 예제를 로컬에서 실행하자.
   ```
   $ python manage.py runserver
   ```
 
-- Chrome을 띄우고 [http://localhost:8000/polls](http://localhost:8000/polls) 로 접속하자. "Hello, world. You're at the polls index." 라는 문구가 뜨면 성공이다.
-
+- Chrome을 띄우고 [http://localhost:8000/polls](http://localhost:8000/polls) 로 접속하자. "Hello, world. You're at the polls index." 라는 문구가 뜨면 성공이다. [http://localhost:8000/admin](http://localhost:8000/admin) 으로 접속하면 로그인 창이 뜬다. (DB 설정을 주석처리했기 떄문에 로그인은 안된다.)
 
  
 
@@ -123,6 +122,20 @@ Django==1.10
 $ pip install -r requirements-vendor.txt -t lib
 ```
 
+### 1.2.6. `mysite/setting.py`에 `STATIC_HOME` 설정을 추가하자
+```python
+$ vim mysite/setting.py
+
+...
+STATIC_URL = '/static/'
+STATIC_ROOT='static'
+```
+
+
+### 1.2.6. static file들을 static 폴더로 모으기
+```
+$ 
+``` 
 
 ### 1.2.6. `gcloud init`
 - `gcloud init`
@@ -133,10 +146,7 @@ $ pip install -r requirements-vendor.txt -t lib
 
 ### 1.2.7. `gcloud app deploy`
 
-### 1.2.6. static file들 모으기
-```
-$ 
-``` 
+
 
 # 2. Google Cloud SQL 인스턴스 생성 및 연결
 ## 2.1. MySQL client 설치  
