@@ -75,13 +75,13 @@ Google 계정에 로그인하고, [Google Cloud Platform Console](https://consol
 - `python -V` 명령으로 2.x 버전인지 확인한다.
 - 자신의 OS에 맞는 파일을 적당한 위치에 다운받아 `tar -xvzf <파일명>.tar.gz` 명령으로 압축을 풀어준다.
 - 아래와 같이 스크립트를 실행하면, gcloud 관련 명령 자동완성 기능 등이 추가된다.
-```
-$ ./google-cloud-sdk/install.sh
-```
-- `gcloud init` 명령으로 SDK를 초기화하자.
-```
-$ ./google-cloud-sdk/bin/gcloud init
-```
+  ```
+  $ ./google-cloud-sdk/install.sh
+  ```
+  - `gcloud init` 명령으로 SDK를 초기화하자.
+  ```
+  $ ./google-cloud-sdk/bin/gcloud init
+  ```
 
 ### 1.2.3. Google App Engine SDK for Python 설치
 Python과 PHP의 경우 App Engine SDK가 앞서 설치한 Google Cloud SDK에 포함되어서 따로 설치할 필요가 없어졌다.
@@ -146,14 +146,14 @@ STATIC_ROOT='static'
 $ python manage.py collectstatic
 ``` 
 
-### 1.2.6. `gcloud init`
+### 1.2.6. `gcloud init` 명령으로 이 예제 앱을 어느 계정에 연결할 지, 어느 프로젝트에 올릴지 등을 설정한다.
 - `$ gcloud init`
 - [2] Create a new configuration
 - configuration name 설정
 - google cloud 계정 선택
 - cloud project 선택
 
-### 1.2.7. `gcloud app deploy`
+### 1.2.7. `gcloud app deploy` 명령으로 Google Cloud 에 올려보자.
 - `$ gcloud app deploy`
 - Chrome 에서 `https://<project ID>.appspot.com/polls`로 접속해보자. "Hello, world. You're at the polls index." 문구가 출력되면 성공! 그리고 `https://<project ID>.appspot.com/admin`으로 접속했을 때 로컬에서 실행했을 때처럼 깔끔하게 로그인 창이 뜨면 성공!!
 
@@ -163,13 +163,13 @@ $ python manage.py collectstatic
 1세대는 mysql 5.5, 5.6 버전을 지원하고, 2세대는 5.6, 5.7 버전을 지원하므로, 5.6 버전 클라이언트를 설치하자.  
 ### 2.1.1 Ubuntu
 - `apt-get` 명령으로 설치하면 된다.
-```
-$ mysql -V                                      # 현재 깔려있는 버전 확인
-$ sudo apt-get update
-$ sudo apt-get upgrade
-$ sudo apt-get install mysql-client-core-5.6    # 설치
-$ mysql -V                                      # 설치된 버전 확인
-```
+  ```
+  $ mysql -V                                      # 현재 깔려있는 버전 확인
+  $ sudo apt-get update
+  $ sudo apt-get upgrade
+  $ sudo apt-get install mysql-client-core-5.6    # 설치
+  $ mysql -V                                      # 설치된 버전 확인
+  ```
 ### 2.1.2 Mac OS
 이 [페이지](https://github.com/helloheesu/SecretlyGreatly/wiki/%EB%A7%A5%EC%97%90%EC%84%9C-mysql-%EC%84%A4%EC%B9%98-%ED%9B%84-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)를 참고하자.
 
