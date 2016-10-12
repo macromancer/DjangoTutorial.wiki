@@ -32,6 +32,19 @@ $ cd DjangoTutorial
 $ git checkout Part2   # Part2까지 작성된 Release checkout  
 ```
 
+- Django에서 기본으로 제공하는 sqlite가 예제 프로젝트에 포함되어 있지만, Google App Engine 에서는 sqlite를 지원하지 않는다. `mysite/setting.py` 에서 `DATABASES` 항목을 주석 처리하자.
+```
+$ vim mysite/setting.py
+#DATABASES = {
+#    'default': {
+#        'ENGINE': 'django.db.backends.sqlite3',
+#        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+#    }
+#}
+```
+
+- Chrome을 띄우고 [http://localhost:8000/polls](http://localhost:8000/polls) 로 접속하자. "Hello, world. You're at the polls index." 라는 문구가 뜨면 성공이다.
+
 - superuser의 암호를 변경하고, 실행해보자.
 ```
 $ cd mysite
@@ -40,7 +53,6 @@ $ python manage.py changepassword admin   # admin 암호 변경
 $ python manage.py runserver
 ```
 
-- Chrome을 띄우고 [http://localhost:8000/polls](http://localhost:8000/polls) 로 접속하자. "Hello, world. You're at the polls index." 라는 문구가 뜨면 성공이다.
 - 그리고 [http://localhost:8000/admin](http://localhost:8000/admin) 에도 접속해서 위에서 암호를 변경했던 admin 계정으로 로그인해보자.
  
 
@@ -81,7 +93,7 @@ runtime: python27
 api_version: 1
 threadsafe: yes
 
-handlers:일
+handlers:
 - url: /static
   static_dir: static/
 - url: .*
