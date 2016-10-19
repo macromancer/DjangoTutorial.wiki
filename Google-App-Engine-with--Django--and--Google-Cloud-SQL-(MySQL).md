@@ -227,10 +227,48 @@ cloud console의 [SQL](https://console.cloud.google.com/sql) 페이지에서 인
 
   $ mysql -h <IP주소> -u pythonapp -p  # 새 사용자 로그인 테스트
   ```
-## 2.4. django 설정 및 배포
-GRANT ALL PRIVILEGES ON ority.* TO pythonapp@localhost IDENTIFIED BY 'qjqjr';
-GRANT ALL PRIVILEGES ON ority.* TO pythonapp@'%' IDENTIFIED BY 'qjqjr';
 
+
+## 2.4. Django 설정 및 배포
+### 2.4.1. Django MySQL 설정
+`mysite/setting.py`를 열고 아까 주석처리한 db 설정 아래에 다음과 같이 추가한다.  
+```
+$ vim mysite/setting.py
+```
+```python
+import os
+if os.getenv('SERVER_SOFTWARE', '').startswith('Google App Engine'):
+    # Running on production App Engine, so use a Google Cloud SQL database.
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'HOST': '<인스턴스 연결 이름>',
+            'NAME': 'polls',                       # database name
+            'USER': 'pythonapp',                   # mysql user
+            'PASSWORD': '<사용자 pythonapp의 비번>',  # mysql user password
+        }
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'HOST': '<IP주소>',
+            'PORT': '3306',
+            'NAME': 'polls',                       # database name
+            'USER': 'pythonapp',                   # mysql user
+            'PASSWORD': '<사용자 pythonapp의 비번>',  # mysql user password
+        }
+    }
+```
+
+### 2.4.2. Django migrate 및 로컬에서 실행
+먼저 migrate 명령을 실행해 polls 데이터베이스에 테이블을 생성하고, createsuperuser 명령으로 admin 사용자를 만들어보자.
+```
+$ python manage.py migrate           # DB 테이블 생성 (User, Group 등)
+$ python manage.py createsuperuser   # admin 사용자 생성
+```
+
+my
 
 - superuser의 암호를 변경하고, 실행해보자.
 ```
