@@ -300,3 +300,6 @@ Google App Engine으로 배포하고, 사이트로 접속해보자.
 $ gcloud app deploy
 $ gcloud app browse
 ```
+
+/admin app 으로 들어가서 로그인했을 때 아래와 같이 뜨면 성공이다.
+
