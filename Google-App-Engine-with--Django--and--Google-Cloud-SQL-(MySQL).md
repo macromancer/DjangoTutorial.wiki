@@ -242,7 +242,7 @@ if os.getenv('SERVER_SOFTWARE', '').startswith('Google App Engine'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
-            'HOST': '<인스턴스 연결 이름>',
+            'HOST': '/cloudsql/<인스턴스 연결 이름>',
             'NAME': 'polls',                       # database name
             'USER': 'pythonapp',                   # mysql user
             'PASSWORD': '<사용자 pythonapp의 비번>',  # mysql user password
@@ -279,15 +279,24 @@ mysql> select id, username, date_joined from auth_user;
 mysql> exit
 ```
 
-Django 서버를 실행하고 http://localhost:8000/admin 으로 접속해 로그인해보자.
+Django 서버를 실행하고 [http://localhost:8000/admin](http://localhost:8000/admin)으로 접속해 로그인해보자.
 ```
 $ python manage.py runserver
 ```
 
-$ cd mysite
-$ python manage.py migrate   # 예제 프로젝트에 적용안된 migrate 사항이 있어서;;;
-$ python manage.py changepassword admin   # admin 암호 변경
-$ python manage.py runserver
+### 2.4.3. Google App Engine에 배포하기
+`app.yaml`에 아래 내용을 추가하자.
+
+```
+$ vim app.yaml
+
+libraries:
+- name: MySQLdb
+  version: 1.2.5
 ```
 
-- 그리고 [http://localhost:8000/admin](http://localhost:8000/admin) 에도 접속해서 위에서 암호를 변경했던 admin 계정으로 로그인해보자.
+Google App Engine으로 배포하고, 사이트로 접속해보자.
+```
+$ gcloud app deploy
+$ gcloud app browse
+```
