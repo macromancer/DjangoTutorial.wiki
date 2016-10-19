@@ -160,7 +160,7 @@ $ python manage.py collectstatic
 
 # 2. Google Cloud SQL 인스턴스 생성 및 연결
 ## 2.1. MySQL client 설치  
-1세대는 mysql 5.5, 5.6 버전을 지원하고, 2세대는 5.6, 5.7 버전을 지원하므로, 5.6 버전 클라이언트를 설치하자.  
+1세대는 mysql 5.5, 5.6 버전을 지원하고, 2세대는 5.6, 5.7 버전을 지원한다. 사용할 SQL 인스턴스 세대에 알맞은 버전의 클라이언트를 설치하자.  
 ### 2.1.1 Ubuntu
 - `apt-get` 명령으로 설치하면 된다.
 
@@ -168,7 +168,7 @@ $ python manage.py collectstatic
   $ mysql -V                                      # 현재 깔려있는 버전 확인
   $ sudo apt-get update
   $ sudo apt-get upgrade
-  $ sudo apt-get install mysql-client-core-5.6    # 설치
+  $ sudo apt-get install mysql-client-core-5.X    # 설치
   $ mysql -V                                      # 설치된 버전 확인
   ```
 
@@ -193,7 +193,7 @@ cloud console의 [SQL](https://console.cloud.google.com/sql) 페이지에서 인
 #### A. Cloud SQL 인스턴스 생성
 - 좌측 상단 모서리의 "제품 및 서비스" >> "SQL" >> "인스턴스 생성" >> "2세대 선택"
 - 인스턴스 ID: `mysql-2nd`
-- 데이터베이스 버전: MySQL 5.6
+- 데이터베이스 버전: MySQL 5.6, 5.7 둘 다 별 문제 없음
 - 장애 조치용 복제본: 선택
 - "+ 네트워크 추가"
   - 네트워크: `0.0.0.0/0`
