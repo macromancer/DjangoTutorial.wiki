@@ -268,10 +268,22 @@ $ python manage.py migrate           # DB 테이블 생성 (User, Group 등)
 $ python manage.py createsuperuser   # admin 사용자 생성
 ```
 
-my
-
-- superuser의 암호를 변경하고, 실행해보자.
+Cloud SQL 인스턴스로 접속해서 admin 사용자가 생성된 것을 확인해보자.
 ```
+$ mysql -h <IP주소> -u pythonapp -p
+
+mysql> SHOW DATABASES;
+mysql> USE polls;
+mysql> SHOW TABLES;
+mysql> select id, username, date_joined from auth_user; 
+mysql> exit
+```
+
+Django 서버를 실행하고 http://localhost:8000/admin 으로 접속해 로그인해보자.
+```
+$ python manage.py runserver
+```
+
 $ cd mysite
 $ python manage.py migrate   # 예제 프로젝트에 적용안된 migrate 사항이 있어서;;;
 $ python manage.py changepassword admin   # admin 암호 변경
