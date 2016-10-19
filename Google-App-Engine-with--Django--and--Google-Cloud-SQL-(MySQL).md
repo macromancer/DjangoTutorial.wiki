@@ -192,15 +192,44 @@ cloud console의 [SQL](https://console.cloud.google.com/sql) 페이지에서 인
 ### 2.3.2 Google Cloud SQL 2세대
 #### A. Cloud SQL 인스턴스 생성
 - 좌측 상단 모서리의 "제품 및 서비스" >> "SQL" >> "인스턴스 생성" >> "2세대 선택"
-- 인스턴스 ID: mysql-2nd
+- 인스턴스 ID: `mysql-2nd`
 - 데이터베이스 버전: MySQL 5.6
+- 장애 조치용 복제본: 선택
 - "+ 네트워크 추가"
-  - 네트워크: 0.0.0.0/0
+  - 네트워크: `0.0.0.0/0`
   - "완료"
 - "생성"
+
+#### B. MySQL 설정
+- "제품 및 서비스" >> "SQL" >> "mysql-2nd"
+- "개요" 탭에서 "IPv4 주소"를 메모해두자. (이후 <IP주소>)
+- "개요" 탭에서 "인스턴스 연결 이름"을 메모해두자. (이후 <인스턴스 연결 이름>)
+- "액세스 제어" >> "사용자" >> "루트 비밀번호 변경" >> 새 비밀번호 입력 후 "확인" (이후 <db root 비번>)
+- mysql client로 Cloud SQL 인스턴스에 접속  
+  ```
+  $ mysql -h <IP주소> -u root -p  
+  Enter password: <db root 비번>
+  ```
+- 데이터베이스와 사용자 생성 - [참고1](http://ubasti.tistory.com/5), [참고2](http://egloos.zum.com/kwon37xi/v/1634694)  
+  ```
+  mysql> SHOW DATABASES;           # DB List 확인
+  mysql> CREATE DATABASE polls;    # polls DB 생성
+  mysql> SHOW DATABASES;           # 제대로 생성되었는지 확인
+  mysql> GRANT ALL PRIVILEGES ON polls.*          # 로컬 접속 사용자 pythonapp을 생성하고 
+      -> TO pythonapp@localhost                   # 데이터베이스 polls의 권한을 부여한다.
+      -> IDENTIFIED BY '<사용자 pythonapp의 비번>';
+  mysql> GRANT ALL PRIVILEGES ON polls.*          # 원격 접속 사용자 pythonapp을 생성하고 
+      -> TO pythonapp@'%'                         # 데이터베이스 polls의 권한을 부여한다.
+      -> IDENTIFIED BY '<사용자 pythonapp의 비번>';
+  mysql> use mysql;                   # mysql db 사용
+  mysql> select user, host from user; # 사용자 확인
+  mysql> exit                         # 나가기
+
+  $ mysql -h <IP주소> -u pythonapp -p  # 새 사용자 로그인 테스트
+  ```
 ## 2.4. django 설정 및 배포
-
-
+GRANT ALL PRIVILEGES ON ority.* TO pythonapp@localhost IDENTIFIED BY 'qjqjr';
+GRANT ALL PRIVILEGES ON ority.* TO pythonapp@'%' IDENTIFIED BY 'qjqjr';
 
 
 - superuser의 암호를 변경하고, 실행해보자.
