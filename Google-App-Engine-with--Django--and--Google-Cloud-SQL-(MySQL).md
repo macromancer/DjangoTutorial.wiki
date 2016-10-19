@@ -190,6 +190,14 @@ cloud console의 [SQL](https://console.cloud.google.com/sql) 페이지에서 인
 
 ### 2.3.1 Google Cloud SQL 1세대
 ### 2.3.2 Google Cloud SQL 2세대
+#### A. Cloud SQL 인스턴스 생성
+- 좌측 상단 모서리의 "제품 및 서비스" >> "SQL" >> "인스턴스 생성" >> "2세대 선택"
+- 인스턴스 ID: mysql-2nd
+- 데이터베이스 버전: MySQL 5.6
+- "+ 네트워크 추가"
+  - 네트워크: 0.0.0.0/0
+  - "완료"
+- "생성"
 ## 2.4. django 설정 및 배포
 
 
