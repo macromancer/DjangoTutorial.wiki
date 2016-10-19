@@ -202,7 +202,7 @@ cloud console의 [SQL](https://console.cloud.google.com/sql) 페이지에서 인
 
 #### B. MySQL 설정
 - "제품 및 서비스" >> "SQL" >> "mysql-2nd"
-- "개요" 탭에서 "IPv4 주소"를 메모해두자. (이후 <IP 주소>)
+- "개요" 탭에서 "IPv4 주소"를 메모해두자. (이후 \<IP주소>)
 - "개요" 탭에서 "인스턴스 연결 이름"을 메모해두자. (이후 <인스턴스 연결 이름>)
 - "액세스 제어" >> "사용자" >> "루트 비밀번호 변경" >> 새 비밀번호 입력 후 "확인" (이후 <db root 비번>)
 - mysql client로 Cloud SQL 인스턴스에 접속  
