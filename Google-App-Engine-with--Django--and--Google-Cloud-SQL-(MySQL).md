@@ -301,5 +301,5 @@ $ gcloud app deploy
 $ gcloud app browse
 ```
 
-/admin app 으로 들어가서 로그인했을 때 아래와 같이 뜨면 성공이다.
-
+`https://<프로젝트 ID>.appspot.com/admin/` 으로 들어가서 로그인했을 때 아래와 같이 뜨면 성공이다.
+[[https://github.com/macromancer/DjangoTutorial/blob/wiki-imgs/imgs/Screenshot-django-gae-success.png|alt=성공스샷]]
