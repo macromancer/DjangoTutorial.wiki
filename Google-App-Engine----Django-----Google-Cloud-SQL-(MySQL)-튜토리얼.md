@@ -73,15 +73,20 @@ Google 계정에 로그인하고, [Google Cloud Platform Console](https://consol
 ### 1.2.2. Google Cloud SDK 설치
 [Google Cloud SDK Documentation](https://cloud.google.com/sdk/docs/?authuser=1)를 참고하자.
 - `python -V` 명령으로 2.x 버전인지 확인한다.
-- 자신의 OS에 맞는 파일을 적당한 위치에 다운받아 `tar -xvzf <파일명>.tar.gz` 명령으로 압축을 풀어준다.
-- 아래와 같이 스크립트를 실행하면, gcloud 관련 명령 자동완성 기능 등이 추가된다.
+- 자신의 OS에 맞는 파일을 적당한 다운받아 압축을 풀어준다.  
+  ```
+  $ cd ~
+  $ tar -xvzf ~/Downloads/<파일명>.tar.gz
+  ```
 
+- 아래와 같이 스크립트를 실행하면, gcloud 관련 명령 자동완성 기능 등이 추가된다.  
   ```
-  $ ./google-cloud-sdk/install.sh
+  $ ~/google-cloud-sdk/install.sh
   ```
-  - `gcloud init` 명령으로 SDK를 초기화하자.
+
+- `gcloud init` 명령으로 SDK를 초기화하자.  
   ```
-  $ ./google-cloud-sdk/bin/gcloud init
+  $ ~/google-cloud-sdk/bin/gcloud init
   ```
 
 ### 1.2.3. Google App Engine SDK for Python 설치
