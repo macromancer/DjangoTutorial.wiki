@@ -75,6 +75,7 @@ Google 계정에 로그인하고, [Google Cloud Platform Console](https://consol
 - `python -V` 명령으로 2.x 버전인지 확인한다.
 - 자신의 OS에 맞는 파일을 적당한 위치에 다운받아 `tar -xvzf <파일명>.tar.gz` 명령으로 압축을 풀어준다.
 - 아래와 같이 스크립트를 실행하면, gcloud 관련 명령 자동완성 기능 등이 추가된다.
+
   ```
   $ ./google-cloud-sdk/install.sh
   ```
@@ -130,7 +131,7 @@ Django==1.10
 $ pip install -r requirements-vendor.txt -t lib
 ```
 
-### 1.2.6. `mysite/setting.py`에 `STATIC_HOME` 설정 추가
+### 1.2.6. `mysite/setting.py`에 `STATIC_ROOT` 설정 추가
 ```
 $ vim mysite/setting.py
 ```
